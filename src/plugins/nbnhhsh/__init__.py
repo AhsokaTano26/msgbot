@@ -1,7 +1,8 @@
 from nonebot import get_plugin_config, logger, on_regex
 from nonebot.plugin import PluginMetadata
 from nonebot.params import RegexStr
-from nonebot.adapters import Event  # [新增] 引入 Event 以获取用户ID
+from nonebot.adapters import Event
+from nonebot.adapters.onebot.v11 import GroupMessageEvent
 import httpx
 import re
 import time  # [新增] 引入 time 模块
@@ -34,9 +35,16 @@ nbnhhsh_macher = on_regex(
 COOLDOWN_SECONDS = 10
 # [新增] 用于存储用户最后请求时间的字典
 user_last_request = {}
+allow_list = [658521872]
 
 @nbnhhsh_macher.handle()
-async def handle_nbnhhsh(event: Event, keyword: str = RegexStr()): # [修改] 添加 event 参数
+async def handle_nbnhhsh(event: Event, keyword: str = RegexStr()):
+    if not isinstance(event, GroupMessageEvent):
+        return
+
+    if event.group_id not in allow_list:
+        return
+
     global user_last_request
 
     # [新增] --- 冷却时间检查逻辑开始 ---
