@@ -80,7 +80,9 @@ async def handle_rss(event: GroupMessageEvent):
 
 @small_child4.handle()
 async def handle_rss(event: GroupMessageEvent):
-    msg = ["是坏蛋美人哟❥(^_-)","是个小笨蛋捏","佑佑姐人美心善"]
+    msg = ["未知",
+
+           ]
     send_msg = random.choice(msg)
     await small_child4.send(send_msg)
     # num = random.randint(1, 1000)
